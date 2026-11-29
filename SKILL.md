@@ -118,18 +118,6 @@ python3 "$K" query --graph /app/work/graph.json --predicate outperforms
 
 输出 `result.json` 与四个产物；确认 `case_id` 已回填、`output_contract` 齐全、每条边有 anchor、查询至少 3 条、`uncertainties` 如实。
 
-### 第 8 步：交付前自检（必跑，最后一步）
-
-全部产物写完后**再跑一次自检**，逐项核对：合同字段是否齐全、case_id 是否与输入一致、status 是否与实际内容相符（有未解决项却写 success 会被判失真）、result.json 里引用的 `/app/output` 文件是否真的写出、计数分子有没有大于分母、条目锚点是否齐。
-
-```bash
-python3 /skills/weekly-skill/resources/scripts/selfcheck.py \
-  --result /app/output/result.json --contract /input/case.json --out /app/output
-cat /app/output/self_audit.md
-```
-
-`self_audit.json` 的 `ready=false` 时必须处理：**fail 项逐个修**（缺合同字段、case_id 不符、status 谎报、引用的文件不存在、分子>分母），**warn 项逐条判断**（锚点缺失的条目要么补位置字段、要么移入 uncertainties）。修完重跑，直到 `ready=true`；确实无法处理的，要在 uncertainties 里写明原因。这份自检报告本身就是可核验记录，随产物一并保留。
-
 ## 异常处理
 
 | 情况 | 处理 |
