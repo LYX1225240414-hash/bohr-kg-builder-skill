@@ -1,5 +1,5 @@
 name: kg-builder
-version: 1.1.0
+version: 1.2.0
 entrypoint: ../SKILL.md
 bundle_root: ..
 description: >
@@ -49,3 +49,4 @@ runtime:
 
 changelog:
   - "1.1.0: 证据写成论文实体 id 时按“缺原文片段”提示而非无支撑；--out 兼容目录或文件名。"
+  - "1.2.0: 新增 resources/scripts/selfcheck.py 交付前自检，核对 entities/relations 的锚点与查询产物落地，SKILL 增加最后一步自检。"
